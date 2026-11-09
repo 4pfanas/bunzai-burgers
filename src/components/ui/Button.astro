@@ -1,0 +1,33 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  short?: string;
+  variant?: 'zap' | 'navy' | 'ghost';
+  size?: 'md' | 'sm';
+  external?: boolean;
+  class?: string;
+}
+const { href, label, short, variant = 'zap', size = 'md', external = false, class: cls = '' } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['btn', `btn-${variant}`, size === 'sm' && 'btn-sm', cls]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+>
+  {
+    short ? (
+      <>
+        <span class="sm:hidden">{short}</span>
+        <span class="hidden sm:inline">{label}</span>
+      </>
+    ) : (
+      <span>{label}</span>
+    )
+  }
+  <svg class="btn-arrow" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" focusable="false">
+    <path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+  </svg>
+</a>

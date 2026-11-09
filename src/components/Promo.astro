@@ -1,0 +1,54 @@
+---
+// Swappable promotion slot. Edit `promo` in src/data/content.ts, or set `enabled: false` to hide it.
+import type { Content } from '../data/content';
+
+interface Props {
+  c: Content;
+}
+const { c } = Astro.props;
+const p = c.promo;
+const icons = [
+  'M4 6h16v12H4zM8 10h3M8 14h6M15 10h2', // ID card
+  'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', // clock
+  'M6 3v8M9 3v8M6 11a1.5 1.5 0 0 0 3 0M7.5 11v10M16 3c-2 2-2 6 0 8v10', // cutlery
+  'M5 5h14v15H5zM5 9h14M9 3v4M15 3v4', // calendar
+];
+---
+
+{
+  p.enabled && (
+    <section id="deals" class="halftone-zap relative overflow-hidden bg-navy py-24 text-cream md:py-32" aria-labelledby="deals-title">
+      <div class="container-x grid items-center gap-16 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-7" data-rise>
+          <p class="t-label text-zap">{p.eyebrow}</p>
+          <h2 id="deals-title" class="t-display t-h2 mt-5 text-zap">
+            {p.title.map((line) => (
+              <span class="block">{line}</span>
+            ))}
+          </h2>
+        </div>
+
+        <div class="relative mx-auto w-[min(88vw,26rem)] lg:col-span-5 lg:w-full lg:max-w-[26rem]">
+          <!-- lanyard -->
+          <div class="absolute -top-16 left-1/2 h-20 w-3 -translate-x-1/2 bg-zap" aria-hidden="true" />
+          <article class="sticker-zap relative rounded-[1.75rem] bg-cream p-7 text-navy md:p-8" data-swing>
+            <div class="mx-auto -mt-2 mb-6 h-3 w-16 rounded-full bg-navy/20" aria-hidden="true" />
+            <p class="t-label text-center">{p.eyebrow}</p>
+            <p class="t-display mt-3 text-center text-[clamp(4.5rem,18vw,7rem)] leading-none text-navy">{p.big}</p>
+            <ul class="mt-7 grid gap-3 border-t-[3px] border-navy pt-6">
+              {p.details.map((d, i) => (
+                <li class="flex items-center gap-3 font-bold">
+                  <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d={icons[i % icons.length]} />
+                  </svg>
+                  {d}
+                </li>
+              ))}
+            </ul>
+            <p class="t-label mt-7 rounded-full bg-navy py-2 text-center text-zap">{p.badge}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  )
+}

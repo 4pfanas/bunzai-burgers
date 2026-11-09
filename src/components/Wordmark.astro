@@ -1,0 +1,22 @@
+---
+// Typographic stand-in for the Bunzai wordmark. Swap for the official logo file once supplied.
+interface Props {
+  class?: string;
+  size?: 'sm' | 'lg';
+}
+const { class: cls = '', size = 'sm' } = Astro.props;
+---
+
+<span class:list={['inline-flex flex-col items-center leading-none', cls]} dir="ltr" lang="en">
+  <span class:list={['font-[family-name:var(--font-display)] uppercase', size === 'sm' ? 'text-[1.7rem] md:text-[2rem]' : 'text-[clamp(5rem,24vw,22rem)]']}>
+    Bunzai
+  </span>
+  <span
+    class:list={[
+      'font-sans font-black uppercase',
+      size === 'sm' ? '-mt-0.5 text-[0.55rem] tracking-[0.55em] md:text-[0.62rem]' : '-mt-[0.4em] text-[clamp(1rem,4.6vw,4.2rem)] tracking-[0.6em]',
+    ]}
+  >
+    Burgers
+  </span>
+</span>

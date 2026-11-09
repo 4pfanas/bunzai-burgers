@@ -1,0 +1,43 @@
+---
+import type { Lang } from '../data/site';
+import { site, pathFor } from '../data/site';
+import type { Content } from '../data/content';
+import Wordmark from './Wordmark.astro';
+import Button from './ui/Button.astro';
+
+interface Props {
+  lang: Lang;
+  c: Content;
+}
+const { lang, c } = Astro.props;
+const other = c.nav.switchLang;
+---
+
+<header class="site-header fixed inset-x-0 top-0 z-50 text-navy" data-header>
+  <div class="container-x flex h-[70px] items-center justify-between gap-4 md:h-[84px]">
+    <a href={pathFor(lang)} aria-label={c.nav.home} class="shrink-0">
+      <Wordmark />
+    </a>
+
+    <nav aria-label={c.nav.label} class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          c.nav.links.map((link) => (
+            <li>
+              <a href={link.href} class="t-label rounded-full px-4 py-2.5 transition-colors hover:bg-navy hover:text-zap">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3 md:gap-5">
+      <a href={pathFor(other)} hreflang={other} lang={other} class="t-label px-2 py-2 underline-offset-4 hover:underline" data-lang-switch>
+        {c.nav.switchLabel}
+      </a>
+      <Button href={site.orderUrl} label={c.cta.order} short={c.cta.orderShort} variant="navy" size="sm" external />
+    </div>
+  </div>
+</header>

@@ -1,0 +1,39 @@
+---
+import type { Lang } from '../data/site';
+import { site } from '../data/site';
+import { content } from '../data/content';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Promo from './Promo.astro';
+import Signature from './Signature.astro';
+import Menu from './Menu.astro';
+import Reviews from './Reviews.astro';
+import Challenge from './Challenge.astro';
+import Visit from './Visit.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = content[lang];
+---
+
+<Header lang={lang} c={c} />
+<main id="main" tabindex="-1" class="outline-none">
+  <Hero lang={lang} c={c} />
+  <Promo c={c} />
+  <Signature c={c} />
+  <Menu c={c} />
+  <Reviews c={c} />
+  <Challenge c={c} />
+  <Visit c={c} />
+</main>
+<Footer lang={lang} c={c} />
+{
+  site.isConcept && (
+    <p class="t-label pointer-events-none fixed bottom-4 start-4 z-40 rounded-full border-2 border-navy bg-zap px-3 py-1.5 text-[0.65rem] text-navy">
+      {c.concept}
+    </p>
+  )
+}

@@ -1,0 +1,45 @@
+---
+import { site } from '../data/site';
+import type { Content } from '../data/content';
+
+interface Props {
+  c: Content;
+}
+const { c } = Astro.props;
+const r = c.reviews;
+const tilts = ['-rotate-2', 'rotate-1', '-rotate-1', 'rotate-2', 'rotate-0'];
+---
+
+<section id="reviews" class="relative overflow-hidden bg-zap py-24 text-navy md:py-32" aria-labelledby="reviews-title">
+  <div class="container-x flex flex-col gap-6 md:flex-row md:items-end md:justify-between" data-rise>
+    <div>
+      <p class="t-label">{r.eyebrow}</p>
+      <h2 id="reviews-title" class="t-display t-h2 mt-4">{r.title}</h2>
+    </div>
+    <a href={site.mapsUrl} target="_blank" rel="noopener" class="t-label self-start underline decoration-[3px] underline-offset-[6px] md:self-auto">
+      {r.cta}
+    </a>
+  </div>
+
+  <!-- Screen readers get a plain list; the moving strip is decorative. -->
+  <ul class="sr-only">
+    {r.items.map((it) => <li>{it.text} ({r.source})</li>)}
+  </ul>
+  <div class="marquee mt-14 py-4" style="--marquee-speed: 46s" aria-hidden="true">
+    <div class="marquee-track">
+      {
+        [0, 1].map(() => (
+          <div class="flex shrink-0 gap-6 pe-6">
+            {r.items.map((it, i) => (
+              <figure class:list={['sticker w-[19rem] shrink-0 rounded-[1.5rem] bg-cream p-6 md:w-[24rem]', tilts[i % tilts.length]]}>
+                <p class="text-xl tracking-[0.2em]">★★★★★</p>
+                <blockquote class="t-body mt-3 font-semibold">“{it.text}”</blockquote>
+                <figcaption class="t-label mt-4 text-navy/60">{r.source}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
