@@ -20,4 +20,4 @@ export const site = {
   themeColor: '#13205B',
 } as const;
 
-export const pathFor = (lang: Lang) => (lang === 'ar' ? '/ar/' : '/');
+export const pathFor = (lang: Lang) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}${lang === 'ar' ? '/ar/' : '/'}`;
